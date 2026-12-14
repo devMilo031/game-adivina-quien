@@ -1,4 +1,4 @@
-.wi-character-card-slot {
+﻿.wi-character-card-slot {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -10,9 +10,7 @@
 
 .wi-character-card {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   padding: 0;
@@ -21,12 +19,12 @@
   background: transparent;
   box-shadow: 5px 2px 10px 1px #000;
   cursor: pointer;
-  overflow: hidden;
+  overflow: visible;
+  perspective: 800px;
   transition:
-    opacity 0.2s ease,
-    filter 0.2s ease,
     border-color 0.2s ease,
-    transform 0.2s ease;
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .wi-character-card:hover {
@@ -38,34 +36,64 @@
   outline-offset: 3px;
 }
 
-.wi-character-card img {
+.wi-character-card__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+.wi-character-card.is-eliminated .wi-character-card__inner {
+  transform: rotateY(180deg);
+}
+
+.wi-character-card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.wi-character-card__face img {
   display: block;
   width: 100%;
   height: 100%;
   margin: 0;
-  border-radius: 9px;
   object-fit: cover;
-  transition: transform 0.2s ease;
 }
 
-.wi-character-card.is-eliminated img {
-  padding: 12%;
+.wi-character-card__face--front {
+  background: #1a1a1a;
+}
+
+.wi-character-card__face--back {
   background: var(--background-alt, #f7f7f7);
+  transform: rotateY(180deg);
+}
+
+.wi-character-card__face--back img {
+  padding: 12%;
   object-fit: contain;
 }
 
 .wi-character-card.is-eliminated {
-  opacity: 0.6;
-  filter: grayscale(0.55);
+  opacity: 0.75;
 }
 
 .wi-character-card.is-eliminated:hover {
-  opacity: 0.8;
+  opacity: 0.9;
 }
 
 .wi-character-card.is-selected {
   opacity: 1;
-  filter: none;
   border-color: #f5a623;
   box-shadow:
     0 0 0 2px rgba(245, 166, 35, 0.45),
@@ -74,7 +102,6 @@
 
 .wi-character-card.is-secret {
   opacity: 1;
-  filter: none;
   border-color: #2e7d32;
   box-shadow:
     0 0 0 2px rgba(46, 125, 50, 0.45),
@@ -91,6 +118,7 @@
   right: 6px;
   bottom: 6px;
   left: 6px;
+  z-index: 2;
   padding: 4px 6px;
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.78);
@@ -100,6 +128,7 @@
   letter-spacing: 0.03em;
   text-align: center;
   text-transform: uppercase;
+  pointer-events: none;
 }
 
 .wi-character-card.is-selected .wi-character-card__badge {
@@ -112,8 +141,8 @@
 
 .candidate-button {
   width: 100%;
-  min-height: 36px;
-  padding: 6px 8px;
+  min-height: 44px;
+  padding: 8px 8px;
   border: 1px solid var(--border, #dbdbdb);
   border-radius: 8px;
   background: var(--background-alt, #f7f7f7);
@@ -146,7 +175,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .wi-character-card,
-  .wi-character-card img {
+  .wi-character-card__inner {
     transition: none;
   }
 

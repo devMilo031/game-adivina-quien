@@ -1,4 +1,4 @@
-.player-name {
+﻿.player-name {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -12,4 +12,10 @@
 .player-name__input {
   width: 100%;
   max-width: 320px;
+  min-height: 44px;
+}
+
+.player-name__input:focus-visible {
+  outline: 3px solid #0096bf;
+  outline-offset: 2px;
 }

@@ -1,27 +1,45 @@
 header {
-    display: grid; 
-    grid-template-columns: 1fr 1fr; 
-    grid-template-rows: 1.5fr 0.5fr; 
-    gap: 0px 0px; 
-    grid-template-areas: 
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 8px 12px;
+  grid-template-areas:
     "Image Image"
-    "Title Name"; 
-    align-items: center;
-    text-align: center;
-    height: fit-content;
+    "Title Name";
+  align-items: center;
+  text-align: center;
+  margin: 16px 0 8px;
 }
 
-header img {
-    grid-area: Image;
-    width: 80%;
-    border-radius: 8px;
-    box-shadow: 5px 2px 15px 1px #000;
-    justify-self: center;
+.imgHeader {
+  grid-area: Image;
+  width: 100%;
+  max-width: 900px;
+  max-height: 320px;
+  border-radius: 8px;
+  box-shadow: 5px 2px 15px 1px #000;
+  justify-self: center;
+  object-fit: cover;
 }
 
 .titleHeader {
-    grid-area: Title;
+  grid-area: Title;
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
 }
-.nameHeader{
-    grid-area: Name;
+
+.nameHeader {
+  grid-area: Name;
+  margin: 0;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+}
+
+@media (max-width: 480px) {
+  header {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "Image"
+      "Title"
+      "Name";
+  }
 }

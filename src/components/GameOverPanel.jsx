@@ -1,4 +1,4 @@
-import { GAME_STATUS } from '../game/logic'
+﻿import { GAME_STATUS } from '../game/logic'
 import './styles/GameOverPanel.css'
 
 const fallbackImage = '/logo.png'
@@ -16,6 +16,7 @@ export function GameOverPanel({ game, secret, onReset }) {
   return (
     <section
       className={`game-over ${won ? 'game-over--won' : 'game-over--lost'}`}
+      aria-label="Resultado de la partida"
     >
       <h2>{won ? '¡Victoria!' : 'Fin de la partida'}</h2>
       <p>

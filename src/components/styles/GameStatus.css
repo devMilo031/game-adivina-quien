@@ -1,4 +1,4 @@
-.game-status {
+﻿.game-status {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -70,3 +70,4 @@
   outline: 3px solid #0096bf;
   outline-offset: 2px;
 }
+

@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+﻿import { useMemo } from 'react'
 import { ANIMES } from '../game/characters'
 import { BOARD_SIZE, normalizeCharacters } from '../game/logic'
 import { useGame } from '../hooks/useGame'
@@ -40,7 +40,7 @@ export function Game({ animeId }) {
 
   if (characters.length < BOARD_SIZE) {
     return (
-      <p className="board-empty">
+      <p className="board-empty" role="status">
         No hay suficientes personajes únicos para iniciar la partida.
       </p>
     )

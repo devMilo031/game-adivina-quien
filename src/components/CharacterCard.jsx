@@ -1,4 +1,4 @@
-import { ANIMES } from '../game/characters'
+﻿import { ANIMES } from '../game/characters'
 import './styles/CharacterCard.css'
 
 const fallbackImage = '/logo.png'
@@ -23,8 +23,6 @@ export function CharacterCard({
   const animeInfo = ANIMES[anime]
   const logo = animeInfo?.logo ?? fallbackImage
   const isFaceDown = isEliminated && !isSecret
-  const image = isFaceDown ? logo : character.image
-  const alt = isFaceDown ? 'Carta descartada' : character.name
 
   const cardClassNames = [
     'wi-character-card',
@@ -78,13 +76,23 @@ export function CharacterCard({
         aria-pressed={isEliminated}
         aria-label={ariaLabel}
       >
-        <img
-          src={image}
-          alt={alt}
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          onError={handleImageError}
-        />
+        <span className="wi-character-card__inner">
+          <span className="wi-character-card__face wi-character-card__face--front">
+            <img
+              src={character.image}
+              alt={character.name}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              onError={handleImageError}
+            />
+          </span>
+          <span
+            className="wi-character-card__face wi-character-card__face--back"
+            aria-hidden="true"
+          >
+            <img src={logo} alt="" loading="lazy" />
+          </span>
+        </span>
         {badge ? <span className="wi-character-card__badge">{badge}</span> : null}
       </button>
 

@@ -1,4 +1,4 @@
-import { GAME_STATUS, getRemainingAttempts } from '../game/logic'
+﻿import { GAME_STATUS, getRemainingAttempts } from '../game/logic'
 import './styles/GameStatus.css'
 
 function getMessage(game, secret) {
@@ -41,7 +41,7 @@ export function GameStatus({ game, secret, onGuess, onReset }) {
   const message = getMessage(game, secret)
 
   return (
-    <section className="game-status">
+    <section className="game-status" aria-label="Estado de la partida">
       <div className="game-status__summary">
         <p className="game-status__attempts">
           {isPlaying ? (
