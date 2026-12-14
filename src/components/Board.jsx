@@ -1,21 +1,37 @@
-import { useState } from "react"
-import { CharacterCard } from "./CharacterCard"
+import { GAME_STATUS } from '../game/logic'
+import { CharacterCard } from './CharacterCard'
 import './styles/Board.css'
 
+export function GameBoard({ game, anime, onToggle, onSelect }) {
+  if (!game || game.board.length === 0) {
+    return <p className="board-empty">No hay personajes disponibles.</p>
+  }
 
+  const isOver = game.status !== GAME_STATUS.PLAYING
 
-export function GameBoard({ cards, anime }) {
-    const [board, setBoard] = useState(Array(10).fill(0))
+  return (
+    <div className="container-wi-board">
+      <div className="wi-board">
+        {game.board.map((character) => {
+          const isEliminated = game.eliminatedIds.includes(character.id)
+          const isSelected = game.selectedId === character.id
+          const isSecret = isOver && game.secretId === character.id
 
-    return (
-        <div className="contanainer-wi-board">
-            <div className="wi-board">
-                {
-                    board.map(() => (
-                        <CharacterCard characters={cards} anime={anime} />
-                    ))
-                }
-            </div>
-        </div>
-    )
+          return (
+            <CharacterCard
+              key={character.id}
+              character={character}
+              anime={anime}
+              isEliminated={isEliminated}
+              isSelected={isSelected}
+              isSecret={isSecret}
+              disabled={isOver}
+              onToggle={onToggle}
+              onSelect={onSelect}
+            />
+          )
+        })}
+      </div>
+    </div>
+  )
 }

@@ -1,0 +1,49 @@
+.game-over {
+  margin-top: 20px;
+  padding: 16px;
+  border: 2px solid var(--border, #dbdbdb);
+  border-radius: 12px;
+  background: var(--background-alt, #f7f7f7);
+  text-align: center;
+}
+
+.game-over--won {
+  border-color: #2e7d32;
+}
+
+.game-over--lost {
+  border-color: #b00020;
+}
+
+.game-over h2 {
+  margin-top: 0;
+}
+
+.game-over__image {
+  width: 140px;
+  max-width: 45%;
+  margin: 8px auto;
+  border-radius: 10px;
+  box-shadow: 5px 2px 10px 1px #000;
+}
+
+.game-over__reset {
+  min-height: 40px;
+  margin-top: 12px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #0076d1;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.game-over__reset:hover {
+  background: #005da5;
+}
+
+.game-over__reset:focus-visible {
+  outline: 3px solid #0096bf;
+  outline-offset: 2px;
+}

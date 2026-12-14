@@ -1,31 +1,103 @@
-import { useState } from "react"
+import { ANIMES } from '../game/characters'
 import './styles/CharacterCard.css'
 
-const logoOp = 'https://seeklogo.com/images/S/straw-hat-pirates-logo-CE30ADBE3A-seeklogo.com.png'
-const logoKny = 'https://static.wikia.nocookie.net/kimetsu-no-yaiba/images/c/c9/Logo.png/revision/latest?cb=20190930171844&path-prefix=es'
+const fallbackImage = '/logo.png'
 
-export function CharacterCard({ characters, anime }) {
+function handleImageError(event) {
+  event.currentTarget.onerror = null
+  event.currentTarget.src = fallbackImage
+}
 
-    const [viewLap, setViewLap] = useState('none')//view
-    const [lap, setLap] = useState(Math.floor(Math.random() * characters.length))
+export function CharacterCard({
+  character,
+  anime,
+  isEliminated,
+  isSelected,
+  isSecret,
+  disabled,
+  onToggle,
+  onSelect,
+}) {
+  if (!character) return null
 
-    const handleLap = () => {
-        viewLap === 'none' ? setViewLap('active') : setViewLap('none')
-    }
+  const animeInfo = ANIMES[anime]
+  const logo = animeInfo?.logo ?? fallbackImage
+  const isFaceDown = isEliminated && !isSecret
+  const image = isFaceDown ? logo : character.image
+  const alt = isFaceDown ? 'Carta descartada' : character.name
 
-    return (
-        <>
-            {
-                viewLap === 'none'
-                    ? <div className="wi-character-card none" onClick={handleLap} >
-                        {anime === 'one-piece'
-                            ? <img src={logoOp} alt="logo.png" />
-                            : anime === 'kimetsu' ? < img src={logoKny} alt="logo.png" /> : ''}
-                    </div>
-                    : <div className="wi-character-card" onClick={handleLap}>
-                        <img src={characters[lap].image} alt={characters[lap].name} />
-                    </div>
-            }
-        </>
-    )
+  const cardClassNames = [
+    'wi-character-card',
+    isFaceDown ? 'is-eliminated' : '',
+    isSelected ? 'is-selected' : '',
+    isSecret ? 'is-secret' : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  let badge = null
+  if (isSecret) {
+    badge = 'Secreto'
+  } else if (isSelected) {
+    badge = 'Candidato'
+  } else if (isEliminated) {
+    badge = 'Descartado'
+  }
+
+  const ariaLabel = isSecret
+    ? `Personaje secreto: ${character.name}`
+    : isEliminated
+      ? `${character.name}. Descartado. Pulsa para recuperarlo.`
+      : `${character.name}. Disponible.`
+
+  const canSelect = !isEliminated && !isSecret && !disabled
+  const candidateLabel = isSecret
+    ? `Personaje secreto: ${character.name}`
+    : isEliminated
+      ? `${character.name} está descartado`
+      : isSelected
+        ? `Quitar a ${character.name} como candidato`
+        : `Elegir a ${character.name} como candidato`
+
+  let candidateText = 'Elegir candidato'
+  if (isSecret) {
+    candidateText = 'Secreto'
+  } else if (isEliminated) {
+    candidateText = 'Descartado'
+  } else if (isSelected) {
+    candidateText = 'Quitar candidato'
+  }
+
+  return (
+    <div className="wi-character-card-slot">
+      <button
+        type="button"
+        className={cardClassNames}
+        onClick={() => onToggle(character.id)}
+        disabled={disabled}
+        aria-pressed={isEliminated}
+        aria-label={ariaLabel}
+      >
+        <img
+          src={image}
+          alt={alt}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={handleImageError}
+        />
+        {badge ? <span className="wi-character-card__badge">{badge}</span> : null}
+      </button>
+
+      <button
+        type="button"
+        className={`candidate-button${isSelected ? ' is-selected' : ''}`}
+        onClick={() => onSelect(character.id)}
+        disabled={!canSelect}
+        aria-pressed={isSelected}
+        aria-label={candidateLabel}
+      >
+        {candidateText}
+      </button>
+    </div>
+  )
 }

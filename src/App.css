@@ -1,5 +1,22 @@
-*{
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+.app-shell {
+  padding-bottom: 24px;
+}
+
+.game-controls {
+  display: grid;
+  gap: 16px;
+  margin: 16px 0 20px;
+}
+
+@media (min-width: 640px) {
+  .game-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+  }
 }

@@ -1,0 +1,72 @@
+.game-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--border, #dbdbdb);
+  border-radius: 12px;
+  background: var(--background-alt, #f7f7f7);
+}
+
+.game-status__summary {
+  flex: 1 1 260px;
+}
+
+.game-status__attempts {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+
+.game-status__message {
+  margin: 0;
+  color: var(--text-main, #363636);
+}
+
+.game-status__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.game-status__guess,
+.game-status__reset {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.game-status__guess {
+  border: 1px solid transparent;
+  background: #0076d1;
+  color: #fff;
+}
+
+.game-status__guess:hover:not(:disabled) {
+  background: #005da5;
+}
+
+.game-status__guess:disabled {
+  background: #a9a9a9;
+  cursor: not-allowed;
+}
+
+.game-status__reset {
+  border: 1px solid var(--border, #dbdbdb);
+  background: transparent;
+  color: var(--text-main, #363636);
+}
+
+.game-status__reset:hover {
+  background: var(--background, #efefef);
+}
+
+.game-status__guess:focus-visible,
+.game-status__reset:focus-visible {
+  outline: 3px solid #0096bf;
+  outline-offset: 2px;
+}

@@ -1,0 +1,15 @@
+.player-name {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.player-name__label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.player-name__input {
+  width: 100%;
+  max-width: 320px;
+}
